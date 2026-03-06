@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Page Exists Because You Do</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+overflow-x:hidden;
+color:white;
+}
+
+/* music button */
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+background:#ffd700;
+border:none;
+padding:12px 18px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px rgba(255,255,255,0.6);
+z-index:1000;
+}
+
+.section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:1.2s ease-out;
+padding:20px;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{
+font-size:40px;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+p{
+font-size:18px;
+max-width:500px;
+line-height:1.6;
+}
+
+.glow{
+color:#ffd700;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #ffd700}
+to{text-shadow:0 0 30px #fff176}
+}
+
+.photo{
+width:220px;
+border-radius:20px;
+margin-bottom:25px;
+box-shadow:0 0 30px rgba(255,255,255,0.6);
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+.uppercase{
+text-transform:uppercase;
+font-weight:600;
+letter-spacing:1px;
+margin-top:20px;
+}
+
+ul{
+text-align:left;
+display:inline-block;
+margin-top:20px;
+font-size:18px;
+line-height:2;
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" onclick="playMusic()">🎵 Play Birthday Music</button>
+
+<audio id="bdayMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_6a6df1c8f7.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Title -->
+<div class="section">
+
+<img src="photo.jpg" class="photo">
+
+<h1><span class="glow">⭐</span> This Page Exists Because You Do</h1>
+<p>Because some people deserve more than just a birthday wish.</p>
+
+</div>
+
+<!-- Scroll Slowly -->
+<div class="section">
+<h1>Scroll Slowly</h1>
+<p>This page is dedicated to you. So take your time with it.</p>
+</div>
+
+<!-- Smile -->
+<div class="section">
+<h1 class="uppercase">SMILE TO UNLOCK NEXT PART</h1>
+</div>
+
+<!-- Fact -->
+<div class="section">
+<h1>🌍 A Small Fact</h1>
+<p>You’re 1 year and 6 months older… but in height, you’ll always be shorter 😜<br>
+So technically, I’m the bigger one!</p>
+</div>
+
+<!-- Things -->
+<div class="section">
+<h1>🤍 Things You Pretend You’re Not Good At (But Actually Are) 💫</h1>
+
+<ul>
+<li>Caring more than you admit 💌</li>
+<li>Holding yourself together when things get heavy 🛡️</li>
+<li>Giving others strength when they feel lost 🌱</li>
+<li>Listening to people’s problems and making them feel supported 🤝</li>
+<li>Motivating others to keep going, just by being there ✨</li>
+</ul>
+
+</div>
+
+<!-- Reminder -->
+<div class="section">
+<h1>⏳ A Small Reminder</h1>
+
+<p>
+Sometimes life gets heavy.<br>
+Sometimes you feel low.<br>
+And sometimes there are things you don’t feel like sharing with anyone.<br><br>
+
+You don’t have to handle everything alone.<br>
+If something is bothering you,<br>
+or if you just need someone to listen…<br><br>
+
+Just remember one thing.<br>
+No matter how busy life gets,<br><br>
+
+<span class="glow">I’m always here for you.</span>
+</p>
+
+</div>
+
+<!-- Birthday -->
+<div class="section">
+
+<h1 class="glow">🎉✨ Happy Birthday, Hafsa! 💖🎂</h1>
+
+<p>
+Happy Birthday, Hafsa! 🥳 I hope this year brings you endless happiness.
+May you get everything good that you wish for, because you truly deserve it 💖.
+Keep smiling, keep laughing, and keep shining just the way you are 🌟❤️.<br><br>
+
+Wishing you a very Happy Birthday 🎈!
+</p>
+
+</div>
+
+<script>
+
+function playMusic(){
+document.getElementById("bdayMusic").play();
+}
+
+// scroll animation
+const sections=document.querySelectorAll('.section');
+
+function reveal(){
+sections.forEach(section=>{
+const top=section.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+section.classList.add('show');
+}
+});
+}
+
+window.addEventListener('scroll',reveal);
+reveal();
+
+// stars
+for(let i=0;i<80;i++){
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDuration=(5+Math.random()*10)+"s";
+star.style.backgroundColor=`hsl(${Math.random()*360},100%,80%)`;
+document.body.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
